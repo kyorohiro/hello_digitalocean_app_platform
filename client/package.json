@@ -1,0 +1,7 @@
+{
+  "name": "client",
+  "private": true,
+  "scripts": { "dev": "vite" },
+  "devDependencies": { "vite": "^5.4.0" }
+}
+

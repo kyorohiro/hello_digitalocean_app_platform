@@ -1,0 +1,37 @@
+name: my-app
+region: nyc
+
+ingress:
+  rules:
+    - match:
+        path:
+          prefix: /api
+      component:
+        name: api
+    - match:
+        path:
+          prefix: /
+      component:
+        name: web
+
+services:
+  - name: api
+    environment_slug: node-js
+    http_port: 10000
+    source_dir: ./server
+    run_command: "node index.js"
+    routes:
+      - path: /api  # パス配下をAPIへ
+    envs:
+      - key: NODE_ENV
+        value: production
+
+static_sites:
+  - name: web
+    environment_slug: html
+    source_dir: ./client
+    catchall_document: index.html  # SPAなら有効化
+    routes:
+      - path: /  # ルートパスを静的サイトへ
+
+
